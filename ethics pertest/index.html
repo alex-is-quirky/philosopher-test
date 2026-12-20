@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>내 안의 철학자 배합 테스트</title>
+
+  <!-- KakaoTalk / Link Preview Card -->
+  <meta property="og:title" content="내 안의 철학자 배합 테스트">
+  <meta property="og:description" content="15개 상황으로 털어보는 나의 4D 철학 좌표와 위선 지수">
+
+  <!-- Connects your Box 2 CSS -->
+  <link rel="stylesheet" href="style.css">
+  <!-- PNG Screenshot Library -->
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+</head>
+<body>
+
+  <!-- ▼ PASTE YOUR BOX 1 HTML HERE (from <div class="gallery-stage"> to the final </div>) ▼ -->
+<div class="gallery-stage">
+  <!-- SCREEN 1: LANDING -->
+  <section id="screen-landing" class="museum-card screen active">
+    <div class="corner tl"></div><div class="corner tr"></div>
+    <div class="corner bl"></div><div class="corner br"></div>
+
+    <p class="kicker">EXHIBITION NO. 04 · 철학자 배합 도감</p>
+    <h1 class="hero-title">내 안의 철학자<br>배합 테스트</h1>
+    <div class="ornament-line"><span>✦</span></div>
+
+    <p class="hero-desc">
+      트롤리 딜레마 같은 지루한 윤리 시험지는 치웠어요.<br>
+      15개 상황만 고르면 당신의 <strong>4D 철학 좌표</strong>랑<br>
+      숨겨둔 <strong>내로남불 지수</strong>까지 싹 다 털어드릴게요.
+    </p>
+
+    <div class="tag-row">
+      <span>15문항</span>
+      <span>4D 거리 계산</span>
+      <span>위선 4K 박제</span>
+      <span>천적 난입</span>
+    </div>
+
+    <button id="btn-start" class="btn-ink" type="button">전시실 들어가기</button>
+    <p class="mini-note">결과는 따로 저장 안 해요. 브라우저 안에서만 돌아감!</p>
+  </section>
+
+  <!-- SCREEN 2: QUIZ -->
+  <section id="screen-quiz" class="museum-card screen">
+    <div class="corner tl"></div><div class="corner tr"></div>
+    <div class="corner bl"></div><div class="corner br"></div>
+
+    <div class="quiz-top">
+      <button id="btn-back" class="btn-back" type="button">← 이전</button>
+      <span id="q-counter" class="kicker">01 / 15</span>
+      <span id="q-genre" class="genre-badge">현실</span>
+    </div>
+
+    <div class="progress-bar"><div id="progress-fill"></div></div>
+
+    <h2 id="q-title" class="q-title"></h2>
+    <p id="q-prompt" class="q-prompt"></p>
+    <div id="q-options" class="options-list"></div>
+  </section>
+
+  <!-- SCREEN 3: RESULT -->
+  <section id="screen-result" class="screen">
+    <!-- THIS BOX GETS CAPTURED AS A PHONE-SIZED PNG SCREENSHOT -->
+    <div id="capture-card" class="museum-card result-poster">
+      <div class="corner tl"></div><div class="corner tr"></div>
+      <div class="corner bl"></div><div class="corner br"></div>
+
+      <p class="kicker">MUSEUM ARCHIVE · 사상 감정서</p>
+      <p class="congrats-sub">감정 결과, 당신은</p>
+      <h1 id="res-hybrid-title" class="result-title"></h1>
+      <p id="res-hybrid-desc" class="hybrid-desc"></p>
+
+      <div class="boss-pill-wrap">
+        <span class="boss-label">최종 보스전 칭호</span>
+        <span id="res-boss-badge" class="boss-pill"></span>
+      </div>
+
+      <div class="ornament-line"><span>✦</span></div>
+
+      <!-- NEAREST KIN HERO -->
+      <div class="kin-panel">
+        <div class="painting-frame" id="res-kin-frame"></div>
+        <div class="kin-info">
+          <span class="kin-role">가장 가까운 사상가 · <strong id="res-kin-pct"></strong>%</span>
+          <h2 id="res-kin-name" class="kin-name"></h2>
+          <p id="res-kin-greeting" class="kin-quote"></p>
+        </div>
+      </div>
+
+      <!-- CONDITIONAL CALLOUT: PURIST ALERT (>60%) OR DAILY STAT -->
+      <div id="res-callout" class="callout-strip"></div>
+
+      <!-- TOP 3 HIGH-CONTRAST COLORED BARS -->
+      <div class="poster-section">
+        <h3 class="sec-title">당신의 철학 배합표</h3>
+        <div id="res-bars" class="bars-list"></div>
+        <p id="res-debris" class="debris-line"></p>
+      </div>
+
+      <!-- #8 DOOR-KICKER NEMESIS -->
+      <div class="nemesis-strip">
+        <span class="nemesis-kicker">🚪 문 박차고 들어온 천적 (#8) — <strong id="res-nemesis-name"></strong></span>
+        <p id="res-nemesis-heckle" class="nemesis-text"></p>
+      </div>
+
+      <!-- 2 AM QUOTE -->
+      <div class="quote-2am">
+        <span class="kicker">새벽 2시에 진지하게 할 법한 생각</span>
+        <p id="res-2am-quote"></p>
+      </div>
+
+      <!-- HYPOCRISY INDEX -->
+      <div class="hyp-panel">
+        <div class="hyp-head">
+          <div>
+            <span class="kicker left">위선 지수 (HYPOCRISY INDEX)</span>
+            <h3 id="res-hyp-tier" class="hyp-tier"></h3>
+          </div>
+          <div id="res-hyp-score" class="hyp-num"></div>
+        </div>
+        <p id="res-hyp-desc" class="hyp-desc"></p>
+        <div class="receipt-strip">
+          <strong>📸 4K 박제 영수증:</strong> <span id="res-hyp-receipt"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- OUTSIDE SCREENSHOT ZONE: OPTIONAL 4D DISTANCE MAP + BUTTONS -->
+    <details class="map-drawer">
+      <summary>📐 4D 실제 거리 지도 펼쳐보기 (선택)</summary>
+      <div class="map-drawer-body">
+        <p class="map-caption">정중앙이 나! 원이 가까울수록 4개 축 기준 찐으로 가까운 사이예요.</p>
+        <div id="res-distance-map"></div>
+      </div>
+    </details>
+
+    <div class="action-row">
+      <button id="btn-retry" class="btn-outline" type="button">다시 하기</button>
+      <button id="btn-save-img" class="btn-accent" type="button">이미지로 저장 (PNG)</button>
+    </div>
+
+    <p id="save-status" class="save-status" aria-live="polite"></p>
+    <div id="png-fallback-wrap" class="png-fallback"></div>
+  </section>
+</div>
+
+  <!-- Connects your Box 3 JS (must stay at the bottom, right before </body>) -->
+  <script src="app.js"></script>
+</body>
+</html>
